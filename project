@@ -1,0 +1,365 @@
+<?php
+
+$page = $_GET['page'] ?? 'home';
+$number = isset($_GET['number']) ? (int) $_GET['number'] : 0;
+
+?>
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مباحث ویژه 1</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    direction: rtl;
+    font-family: Tahoma, sans-serif;
+    margin: 0;
+    background-color: #edf2f0;
+    text-align: center;
+}
+
+header {
+    background-color: #737375;
+    color: white;
+    padding: 25px;
+}
+
+.menu-container {
+    position: relative;
+    display: inline-block;
+    margin: 20px;
+}
+
+.menu-button {
+    background-color: #737375;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.menu-button:hover {
+    background-color: #8dc4e6;
+}
+
+.menu-list {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    min-width: 190px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 7px;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.menu-list a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    background-color: white;
+    color: #737375;
+    font-size: 14px;
+}
+
+.menu-list a:hover {
+    background-color: #dcecf5;
+}
+
+.submenu {
+    display: none;
+    background-color: #edf2f0;
+}
+
+.submenu a {
+    background-color: #dcecf5;
+}
+
+.content {
+    background-color: white;
+    margin: 25px;
+    padding: 25px;
+    border-radius: 10px;
+    min-height: 400px;
+}
+
+pre {
+    direction: ltr;
+    text-align: left;
+    background-color: #f0f3f2;
+    padding: 18px;
+    overflow-x: auto;
+    border-radius: 7px;
+    line-height: 1.7;
+}
+
+table {
+    border-collapse: collapse;
+    width: 65%;
+    margin: 20px auto;
+}
+
+td, th {
+    border: 1px solid #b8c9c2;
+    padding: 12px;
+}
+
+th {
+    background-color: #8dc4e6;
+    color: white;
+}
+
+footer {
+    background-color: #706e6f;
+    color: white;
+    padding: 18px;
+}
+
+@media (max-width: 650px) {
+    .content {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    table {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>مباحث ویژه 1</h1>
+    <p>امیرمحمد جنگروی</p>
+</header>
+
+<div class="menu-container">
+
+    <button class="menu-button" onclick="toggleMenu()">
+        ☰ Menu
+    </button>
+
+    <div class="menu-list" id="menuList">
+
+        <a href="index.php?page=home">صفحه اصلی</a>
+
+        <?php for ($i = 1; $i <= 6; $i++) { ?>
+            <a href="index.php?page=lesson&number=<?php echo $i; ?>">
+                جلسه <?php echo $i; ?>
+            </a>
+        <?php } ?>
+
+        <a href="javascript:void(0)" onclick="toggleExamples()">
+            جلسه هفتم ▼
+        </a>
+
+        <div class="submenu" id="examples">
+            <a href="index.php?page=example&number=1">آرایه عددی</a>
+            <a href="index.php?page=example&number=2">آرایه انجمنی</a>
+            <a href="index.php?page=example&number=3">آرایه چندبعدی</a>
+        </div>
+
+        <?php for ($i = 8; $i <= 9; $i++) { ?>
+            <a href="index.php?page=lesson&number=<?php echo $i; ?>">
+                جلسه <?php echo $i; ?>
+            </a>
+        <?php } ?>
+
+    </div>
+</div>
+
+<div class="content">
+
+<?php
+
+if ($page == 'home') {
+
+    echo "<h2>مباحث ویژه 1</h2>";
+    echo "<p>به وب سایت آموزشی امیرمحمد خوش آمدید.</p>";
+    echo "<p>برای مشاهده مطالب، یکی از جلسات را انتخاب کنید.</p>";
+
+} elseif ($page == 'lesson' && $number >= 1 && $number <= 9) {
+
+    echo "<h2>جلسه $number</h2>";
+    echo "<p>مطالب این جلسه هنوز اضافه نشده است.</p>";
+
+} elseif ($page == 'example' && $number == 1) {
+
+    $students = ["Ali", "Reza", "Amir", "Hassan"];
+
+    $code = <<<'CODE'
+<?php
+
+$students = ["Ali", "Reza", "Amir", "Hassan"];
+
+echo $students[0] . "<br>";
+echo $students[1] . "<br>";
+echo $students[2] . "<br>";
+echo $students[3];
+
+?>
+CODE;
+
+    echo "<h2>آرایه عددی</h2>";
+    echo "<h3>کد PHP</h3>";
+    echo "<pre>" . htmlspecialchars($code) . "</pre>";
+    echo "<h3>نتیجه اجرای برنامه</h3>";
+
+    echo "<table>";
+    echo "<tr><th>ردیف</th><th>نام دانشجو</th></tr>";
+
+    foreach ($students as $key => $student) {
+        echo "<tr>";
+        echo "<td>" . ($key + 1) . "</td>";
+        echo "<td>" . htmlspecialchars($student) . "</td>";
+        echo "</tr>";
+    }
+
+    echo "</table>";
+
+} elseif ($page == 'example' && $number == 2) {
+
+    $product = [
+        "id" => 205,
+        "title" => "Monitor",
+        "price" => 12500000
+    ];
+
+    $code = <<<'CODE'
+<?php
+
+$product = [
+    "id" => 205,
+    "title" => "Monitor",
+    "price" => 12500000
+];
+
+echo $product["id"] . "<br>";
+echo $product["title"] . "<br>";
+echo $product["price"];
+
+?>
+CODE;
+
+    echo "<h2>آرایه انجمنی</h2>";
+    echo "<h3>کد PHP</h3>";
+    echo "<pre>" . htmlspecialchars($code) . "</pre>";
+    echo "<h3>نتیجه اجرای برنامه</h3>";
+
+    echo "<table>";
+    echo "<tr><th>مشخصات محصول</th><th>مقدار</th></tr>";
+
+    foreach ($product as $key => $value) {
+
+        if ($key == "id") {
+            $title = "شناسه";
+        } elseif ($key == "title") {
+            $title = "نام محصول";
+        } else {
+            $title = "قیمت";
+        }
+
+        echo "<tr>";
+        echo "<td>" . $title . "</td>";
+        echo "<td>" . htmlspecialchars((string) $value) . "</td>";
+        echo "</tr>";
+    }
+
+    echo "</table>";
+
+} elseif ($page == 'example' && $number == 3) {
+
+    $departments = [
+        "IT" => ["Reza", "Amir", "Sina"],
+        "Sales" => ["Nima", "Hamed", "Ali"],
+        "Support" => ["Sara", "Maryam", "Zahra"]
+    ];
+
+    $code = <<<'CODE'
+<?php
+
+$departments = [
+    "IT" => ["Reza", "Amir", "Sina"],
+    "Sales" => ["Nima", "Hamed", "Ali"],
+    "Support" => ["Sara", "Maryam", "Zahra"]
+];
+
+echo $departments["IT"][0] . "<br>";
+echo $departments["Sales"][1] . "<br>";
+echo $departments["Support"][2];
+
+?>
+CODE;
+
+    echo "<h2>آرایه چندبعدی</h2>";
+    echo "<h3>کد PHP</h3>";
+    echo "<pre>" . htmlspecialchars($code) . "</pre>";
+    echo "<h3>نتیجه اجرای برنامه</h3>";
+
+    echo "<table>";
+    echo "<tr><th>بخش</th><th>نام عضو</th></tr>";
+
+    foreach ($departments as $department => $members) {
+        foreach ($members as $member) {
+            echo "<tr>";
+            echo "<td>" . htmlspecialchars($department) . "</td>";
+            echo "<td>" . htmlspecialchars($member) . "</td>";
+            echo "</tr>";
+        }
+    }
+
+    echo "</table>";
+
+} else {
+
+    echo "<h2>صفحه مورد نظر پیدا نشد!</h2>";
+
+}
+
+?>
+
+</div>
+
+<footer>
+    امیرمحمد جنگروی
+</footer>
+
+<script>
+function toggleMenu() {
+    let menu = document.getElementById("menuList");
+
+    if (menu.style.display == "block") {
+        menu.style.display = "none";
+        document.getElementById("examples").style.display = "none";
+    } else {
+        menu.style.display = "block";
+    }
+}
+
+function toggleExamples() {
+    let box = document.getElementById("examples");
+
+    if (box.style.display == "block") {
+        box.style.display = "none";
+    } else {
+        box.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
