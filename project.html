@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>مباحث ویژه 1</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    direction: rtl;
+    font-family: IranianSans, Tahoma, sans-serif;
+    margin: 0;
+    background-color: #edf2f0;
+    text-align: center;
+}
+
+header {
+    background-color: #737375;
+    color: white;
+    padding: 25px;
+}
+
+/* منوی کشویی */
+
+.menu-container {
+    position: relative;
+    display: inline-block;
+    margin: 20px;
+}
+
+.menu-button {
+    background-color: #737375;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.menu-button:hover {
+    background-color: #8dc4e6;
+}
+
+.menu-list {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    min-width: 190px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 7px;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.menu-list button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: white;
+    color: #737375;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.menu-list button:hover {
+    background-color: #dcecf5;
+}
+
+.submenu {
+    display: none;
+    background-color: #edf2f0;
+}
+
+.submenu button {
+    background-color: #dcecf5;
+    font-size: 13px;
+}
+
+.content {
+    background-color: white;
+    margin: 25px;
+    padding: 25px;
+    border-radius: 10px;
+    min-height: 400px;
+}
+
+pre {
+    direction: ltr;
+    text-align: left;
+    background-color: #f0f3f2;
+    padding: 18px;
+    overflow-x: auto;
+    border-radius: 7px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 65%;
+    margin: 20px auto;
+}
+
+td, th {
+    border: 1px solid #b8c9c2;
+    padding: 12px;
+}
+
+th {
+    background-color: #8dc4e6;
+    color: white;
+}
+
+footer {
+    background-color: #706e6f;
+    color: white;
+    padding: 18px;
+}
+
+@media (max-width: 650px) {
+
+    .content {
+        margin: 15px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>مباحث 1</h1>
+    <p>امیرمحمد جنگروی</p>
+</header>
+
+<!-- منوی اصلی -->
+
+<div class="menu-container">
+
+    <button class="menu-button" onclick="toggleMenu()">
+        ☰ Menu
+    </button>
+
+    <div class="menu-list" id="menuList">
+
+        <button onclick="showHome()">صفحه اصلی</button>
+
+        <button onclick="showLesson(1)">جلسه اول</button>
+        <button onclick="showLesson(2)">جلسه دوم</button>
+        <button onclick="showLesson(3)">جلسه سوم</button>
+        <button onclick="showLesson(4)">جلسه چهارم</button>
+        <button onclick="showLesson(5)">جلسه پنجم</button>
+        <button onclick="showLesson(6)">جلسه ششم</button>
+
+        <button onclick="showLesson(7)">جلسه هفتم ▼</button>
+
+        <div class="submenu" id="examples">
+
+            <button onclick="showExample(1)">آرایه چندبعدی</button>
+
+            <button onclick="showExample(2)">آرایه انجمنی</button>
+
+            <button onclick="showExample(3)">آرایه انجمنی 2</button>
+
+        </div>
+
+        <button onclick="showLesson(8)">جلسه هشتم</button>
+        <button onclick="showLesson(9)">جلسه نهم</button>
+
+    </div>
+
+</div>
+
+<!-- محتوای سایت -->
+
+<div class="content" id="content">
+
+    <h2>مباحث ویژه 1</h2>
+
+    <p>برای مشاهده مطالب، یکی از جلسات را انتخاب کنید.</p>
+
+</div>
+
+<footer>
+    امیرمحمد جنگروی
+</footer>
+
+<script>
+
+// باز و بسته کردن منوی اصلی
+
+function toggleMenu() {
+
+    let menu = document.getElementById("menuList");
+
+    if (menu.style.display == "block") {
+        menu.style.display = "none";
+        document.getElementById("examples").style.display = "none";
+    } else {
+        menu.style.display = "block";
+    }
+
+}
+
+// صفحه اصلی
+
+function showHome() {
+
+    document.getElementById("menuList").style.display = "none";
+    document.getElementById("examples").style.display = "none";
+
+    document.getElementById("content").innerHTML = `
+        <h2>صفحه اصلی</h2>
+        <p>به وب سایت آموزشی امیرمحمد خوش آمدید.</p>
+    `;
+
+}
+
+// انتخاب جلسات
+
+function showLesson(number) {
+
+    if (number == 7) {
+
+        let box = document.getElementById("examples");
+
+        if (box.style.display == "block") {
+            box.style.display = "none";
+        } else {
+            box.style.display = "block";
+        }
+
+    } else {
+
+        document.getElementById("menuList").style.display = "none";
+        document.getElementById("examples").style.display = "none";
+
+        document.getElementById("content").innerHTML = `
+            <h2>جلسه ${number}</h2>
+            <p>مطالب این جلسه هنوز اضافه نشده است.</p>
+        `;
+
+    }
+
+}
+
+// نمایش مثال ها
+
+function showExample(number) {
+
+    let content = document.getElementById("content");
+
+    document.getElementById("menuList").style.display = "none";
+    document.getElementById("examples").style.display = "none";
+
+    if (number == 1) {
+
+        content.innerHTML = `
+            <h2>آرایه چندبعدی</h2>
+
+            <h3>کد PHP</h3>
+
+            <pre>
+&lt;?php
+
+$Departments = array(
+    "IT" => array("Ali", "Reza", "Amir Mohammad"),
+    "Sales" => array("Javad", "Hossein", "Sajad"),
+    "Support" => array("Maryam", "Hassan", "Nima")
+);
+
+echo $Departments["IT"][0] . "&lt;br&gt;";
+echo $Departments["Sales"][1] . "&lt;br&gt;";
+echo $Departments["Support"][2];
+
+?&gt;
+            </pre>
+
+            <h3>نتیجه اجرای برنامه</h3>
+
+            <table style="width: 85%; margin: 25px auto;">
+
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام عضو</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>Ali</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Hossein</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Nima</td>
+                </tr>
+
+            </table>
+        `;
+
+    }
+
+    else if (number == 2) {
+
+        content.innerHTML = `
+            <h2>آرایه انجمنی - مثال دوم</h2>
+
+            <h3>کد PHP</h3>
+
+            <pre>
+&lt;?php
+
+$Product = array(
+    "id" => 823292,
+    "title" => "Laptop",
+    "price" => 300000000
+);
+
+echo $Product["id"] . "&lt;br&gt;";
+echo $Product["title"] . "&lt;br&gt;";
+echo $Product["price"];
+
+?&gt;
+            </pre>
+
+            <h3>نتیجه اجرای برنامه</h3>
+
+            <table>
+                <tr>
+                    <th>مشخصات محصول</th>
+                    <th>مقدار</th>
+                </tr>
+                <tr><td>شناسه</td><td>823292</td></tr>
+                <tr><td>نام محصول</td><td>Laptop</td></tr>
+                <tr><td>قیمت</td><td>300000000</td></tr>
+            </table>
+        `;
+
+    }
+
+    else if (number == 3) {
+
+        content.innerHTML = `
+            <h2>آرایه انجمنی - مثال سوم</h2>
+
+            <h3>کد PHP</h3>
+
+            <pre>
+&lt;?php
+
+$cars = array(
+    "car1" => "Audi",
+    "car2" => "Benz",
+    "car3" => "Toyota",
+    "car4" => "Lexus",
+    "car5" => "Nissan"
+);
+
+echo $cars["car1"] . "&lt;br&gt;";
+echo $cars["car2"] . "&lt;br&gt;";
+echo $cars["car3"] . "&lt;br&gt;";
+echo $cars["car4"] . "&lt;br&gt;";
+echo $cars["car5"];
+
+?&gt;
+            </pre>
+
+            <h3>نتیجه اجرای برنامه</h3>
+
+            <table>
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام خودرو</th>
+                </tr>
+                <tr><td>1</td><td>Audi</td></tr>
+                <tr><td>2</td><td>Benz</td></tr>
+                <tr><td>3</td><td>Toyota</td></tr>
+                <tr><td>4</td><td>Lexus</td></tr>
+                <tr><td>5</td><td>Nissan</td></tr>
+            </table>
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
